@@ -8,12 +8,25 @@ on:
       - 'tsconfig.json'
       - 'typedoc.json'
       - 'package.json'
+      - 'package-lock.json'
       - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'README.md'
+      - 'scripts/fix-typedoc-minimatch.cjs'
+      - '.github/workflows/type_build.yml'
   pull_request:
     branches: ["master"]
     paths:
       - 'src/**'
       - 'tsconfig.json'
+      - 'typedoc.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'README.md'
+      - 'scripts/fix-typedoc-minimatch.cjs'
+      - '.github/workflows/type_build.yml'
   release:
     types: [created]
   workflow_dispatch:
@@ -50,45 +63,32 @@ jobs:
         with:
           node-version: '26.x'
 
-      - name: Enable corepack and prepare pnpm 11
-        run: |
-          corepack enable
-          corepack prepare pnpm@11.x --activate
-          pnpm --version
+      - name: Prepare pnpm 12.30.1
+        run: corepack pnpm@12.30.1 --version
 
-      - name: Prepare pnpm lockfile if missing
-        run: |
-          if [ ! -f pnpm-lock.yaml ]; then
-            echo "⚠️ pnpm-lock.yaml missing, generating..."
-            pnpm install --shamefully-hoist
-            git add pnpm-lock.yaml
-            git commit -m "chore: generate pnpm-lock.yaml [skip ci]" || true
-          else
-            echo "pnpm-lock.yaml exists, using frozen lockfile"
-          fi
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "path=$(corepack pnpm@12.30.1 store path)" >> "$GITHUB_OUTPUT"
 
       - name: Restore pnpm store cache
         uses: actions/cache@v6
         with:
-          path: $(pnpm store path)
+          path: ${{ steps.pnpm-store.outputs.path }}
           key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-
 
       - name: Install dependencies
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile
-          else
-            pnpm install --no-frozen-lockfile
-          fi
+        run: corepack pnpm@12.30.1 install --frozen-lockfile
 
       - name: Build project
-        run: pnpm run build || pnpm exec tsdown src/index.ts --format esm,cjs --minify --clean
+        run: corepack pnpm@12.30.1 run build
 
-      - name: Run tests (optional, soft-fail)
-        run: pnpm test
-        continue-on-error: true
+      - name: Run tests
+        run: corepack pnpm@12.30.1 run test:ci
+
+      - name: Run lint
+        run: corepack pnpm@12.30.1 run lint
 
       - name: Auto-commit dist (master only)
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
@@ -103,10 +103,7 @@ jobs:
           fi
 
       - name: Generate TypeDoc
-        run: |
-          mkdir -p docs
-          pnpm exec typedoc --options typedoc.json --out docs
-          touch docs/.nojekyll
+        run: corepack pnpm@12.30.1 run docs
 
       - name: Commit docs (master only)
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
@@ -209,30 +206,26 @@ jobs:
         with:
           node-version: '26.x'
 
-      - name: Enable corepack and prepare pnpm 11
-        run: |
-          corepack enable
-          corepack prepare pnpm@11.x --activate
-          pnpm --version
+      - name: Prepare pnpm 12.30.1
+        run: corepack pnpm@12.30.1 --version
+
+      - name: Get pnpm store path
+        id: pnpm-store
+        run: echo "path=$(corepack pnpm@12.30.1 store path)" >> "$GITHUB_OUTPUT"
 
       - name: Cache pnpm store
         uses: actions/cache@v6
         with:
-          path: $(pnpm store path)
+          path: ${{ steps.pnpm-store.outputs.path }}
           key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-
 
       - name: Install dependencies
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile
-          else
-            pnpm install --no-frozen-lockfile
-          fi
+        run: corepack pnpm@12.30.1 install --frozen-lockfile
 
       - name: Build for provenance
-        run: pnpm run build
+        run: corepack pnpm@12.30.1 run build
 
       - name: Generate subject for provenance
         id: hash
