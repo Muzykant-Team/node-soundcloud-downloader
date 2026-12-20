@@ -56,16 +56,16 @@
     "node": ">=24.18.0"
   },
   "dependencies": {
-    "@babel/runtime": "^7.29.20",
+    "@babel/runtime": "^8.0.0",
     "axios": "^1.22.0",
     "m3u8stream": "^1.0.2",
     "soundcloud-key-fetch": "^1.0.13"
   },
   "devDependencies": {
-    "@babel/cli": "^7.29.20",
-    "@babel/core": "^7.29.21",
-    "@babel/plugin-transform-runtime": "^7.29.20",
-    "@babel/preset-env": "^7.29.20",
+    "@babel/cli": "^8.0.0",
+    "@babel/core": "^8.0.0",
+    "@babel/plugin-transform-runtime": "^8.0.0",
+    "@babel/preset-env": "^8.0.0",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
     "axios-mock-adapter": "^2.1.0",
