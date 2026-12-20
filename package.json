@@ -21,14 +21,14 @@
   ],
   "scripts": {
     "docs": "node ./scripts/fix-typedoc-minimatch.cjs && typedoc && node -e \"require('node:fs').writeFileSync('./docs/.nojekyll', '')\"",
-    "build": "pnpm exec tsdown --dts && pnpm run build:types",
+    "build": "tsdown --dts && node ./scripts/build-types.cjs",
     "publish-script": "./publish.sh",
     "test": "jest --runInBand",
     "sc:token": "node ./scripts/generate-client-id.cjs",
     "test:integration": "cross-env RUN_INTEGRATION_TESTS=true jest --runInBand",
     "test:ci": "jest --runInBand",
     "lint": "eslint . --ext .js,.ts",
-    "pretest": "pnpm run build",
+    "pretest": "npm run build",
     "build:types": "node ./scripts/build-types.cjs"
   },
   "keywords": [

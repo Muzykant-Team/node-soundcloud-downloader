@@ -8,7 +8,7 @@ const distDir = path.join(repoRoot, 'dist')
 
 // If a declaration file already exists in `dist/` (created by a prior
 // `tsdown` run) prefer copying it instead of re-running the bundler — this
-// prevents running the expensive build twice when `pnpm run build` already
+// prevents running the expensive build twice when `build` already
 // produced declarations.
 const existingTypeFile = readdirSync(distDir)
   .filter((file) => /(^index(-.*)?|index)\.d\.(?:ts|mts)$/.test(file) || /index-.*\.d\.(?:ts|mts)$/.test(file))
@@ -23,7 +23,7 @@ if (existingTypeFile) {
 
 // Fallback: run tsdown to emit declarations only when nothing was found.
 try {
-  const res = spawnSync('pnpm', ['exec', 'tsdown', 'src/index.ts', '--dts', '--format', 'esm', '--clean', 'false', '--out-dir', 'dist'], {
+  const res = spawnSync(process.execPath, [require.resolve('tsdown/run'), 'src/index.ts', '--dts', '--format', 'esm', '--clean', 'false', '--out-dir', 'dist'], {
     cwd: repoRoot,
     stdio: 'inherit'
   })
