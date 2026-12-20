@@ -10,6 +10,7 @@
     "./.github/**",
     "./tests/**"
   ],
+  "excludeInternal": true,
   "tsconfig": "./tsconfig.json",
   "skipErrorChecking": true,
   "readme": "./README.md",

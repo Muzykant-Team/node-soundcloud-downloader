@@ -1,6 +1,6 @@
 {
   "name": "muzykant-soundcloud-downloader",
-  "version": "2.9.2",
+  "version": "3.0.0",
   "description": "Download Soundcloud audio with Node.js",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -13,13 +13,19 @@
       "types": "./index.d.ts"
     }
   },
+  "files": [
+    "dist/",
+    "index.d.ts",
+    "README.md",
+    "LICENSE.md"
+  ],
   "scripts": {
-    "docs": "typedoc && mkdir -p ./docs && touch ./docs/.nojekyll",
+    "docs": "node ./scripts/fix-typedoc-minimatch.cjs && typedoc && node -e \"require('node:fs').writeFileSync('./docs/.nojekyll', '')\"",
     "build": "pnpm exec tsdown --dts && pnpm run build:types",
     "publish-script": "./publish.sh",
     "test": "jest --runInBand",
     "sc:token": "node ./scripts/generate-client-id.cjs",
-    "test:integration": "RUN_INTEGRATION_TESTS=true jest --runInBand",
+    "test:integration": "cross-env RUN_INTEGRATION_TESTS=true jest --runInBand",
     "test:ci": "jest --runInBand",
     "lint": "eslint . --ext .js,.ts",
     "pretest": "pnpm run build",
@@ -50,29 +56,34 @@
     "node": ">=24.18.0"
   },
   "dependencies": {
-    "@babel/runtime": "^7.29.7",
-    "axios": "^1.20.0",
-    "dotenv": "^17.4.2",
-    "m3u8stream": "^0.8.6",
-    "soundcloud-key-fetch": "^1.0.13",
-    "tsdown": "^0.22.14"
+    "@babel/runtime": "^7.29.20",
+    "axios": "^1.22.0",
+    "m3u8stream": "^1.0.2",
+    "soundcloud-key-fetch": "^1.0.13"
   },
   "devDependencies": {
-    "@babel/cli": "^7.29.7",
-    "@babel/core": "^7.29.7",
-    "@babel/plugin-transform-runtime": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
-    "@typescript-eslint/eslint-plugin": "^8.68.0",
-    "@typescript-eslint/parser": "^8.68.0",
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
+    "@babel/plugin-transform-runtime": "^7.29.20",
+    "@babel/preset-env": "^7.29.20",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "axios-mock-adapter": "^2.1.0",
-    "babel-jest": "^30.5.0",
-    "eslint": "^9.39.5",
-    "eslint-plugin-jest": "^29.16.5",
-    "file-type": "^22.0.2",
-    "jest": "^30.5.0",
+    "babel-jest": "^30.5.2",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jest": "^29.18.2",
+    "file-type": "^22.4.0",
+    "jest": "^30.5.2",
+    "tsdown": "^0.23.11",
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob@<=14.0.5": "^14.0.9",
+    "minimatch@>=7.0.0 <=11.0.7": "^11.0.19"
   },
   "allowScripts": {
     "unrs-resolver@1.12.2": true

@@ -1,4 +1,3 @@
-//#region src/protocols.d.ts
 /**
  * Soundcloud streams tracks using these protocols.
  */
@@ -7,10 +6,9 @@ declare enum STREAMING_PROTOCOLS {
   PROGRESSIVE = "progressive"
 }
 /** @internal */
-declare const _PROTOCOLS: {
+export declare const _PROTOCOLS: {
   HLS: STREAMING_PROTOCOLS;
   PROGRESSIVE: STREAMING_PROTOCOLS;
 };
-//#endregion
-export { _PROTOCOLS, STREAMING_PROTOCOLS as default };
+export { STREAMING_PROTOCOLS as default };
 //# sourceMappingURL=protocols.d.mts.map

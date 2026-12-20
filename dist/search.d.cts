@@ -1,5 +1,4 @@
 import { AxiosInstance } from "axios";
-//#region src/protocols.d.ts
 /**
  * Soundcloud streams tracks using these protocols.
  */
@@ -7,8 +6,6 @@ declare enum STREAMING_PROTOCOLS {
   HLS = "hls",
   PROGRESSIVE = "progressive"
 }
-//#endregion
-//#region src/formats.d.ts
 /**
  * All audio formats supported by SoundCloud.
  *
@@ -337,8 +334,6 @@ declare enum FORMATS {
   /** Audio Any - accept any audio format */
   AUDIO_ANY = "audio/*"
 }
-//#endregion
-//#region src/info.d.ts
 /**
  * A Soundcloud user
  */
@@ -451,20 +446,16 @@ interface Transcoding {
     mime_type: FORMATS;
   };
 }
-//#endregion
-//#region src/util.d.ts
 interface PaginatedQuery<T> {
   collection: T[];
   total_results?: number;
   next_href: string;
   query_urn: string;
 }
-//#endregion
-//#region src/search.d.ts
-interface RelatedResponse<T> extends PaginatedQuery<T> {
+export interface RelatedResponse<T> extends PaginatedQuery<T> {
   variant: string;
 }
-interface SearchOptions {
+export interface SearchOptions {
   limit?: number;
   offset?: number;
   resourceType?: SoundcloudResource | 'all';
@@ -472,12 +463,11 @@ interface SearchOptions {
   nextHref?: string;
   q?: string;
 }
-type SearchResponseAll = PaginatedQuery<User | SetInfo | TrackInfo>;
-type SoundcloudResource = 'tracks' | 'users' | 'albums' | 'playlists';
+export type SearchResponseAll = PaginatedQuery<User | SetInfo | TrackInfo>;
+export type SoundcloudResource = 'tracks' | 'users' | 'albums' | 'playlists';
 /** @internal */
-declare const search: (options: SearchOptions, axiosInstance: AxiosInstance, clientID: string) => Promise<SearchResponseAll>;
+export declare const search: (options: SearchOptions, axiosInstance: AxiosInstance, clientID: string) => Promise<SearchResponseAll>;
 /** @internal */
-declare const related: <T extends TrackInfo>(id: number, limit: number | undefined, offset: number | undefined, axiosInstance: AxiosInstance, clientID: string) => Promise<RelatedResponse<T>>;
-//#endregion
-export { RelatedResponse, SearchOptions, SearchResponseAll, SoundcloudResource, related, search };
+export declare const related: <T extends TrackInfo>(id: number, limit: number | undefined, offset: number | undefined, axiosInstance: AxiosInstance, clientID: string) => Promise<RelatedResponse<T>>;
+export {};
 //# sourceMappingURL=search.d.cts.map

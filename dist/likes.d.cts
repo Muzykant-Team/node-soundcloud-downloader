@@ -1,5 +1,4 @@
 import { AxiosInstance } from "axios";
-//#region src/protocols.d.ts
 /**
  * Soundcloud streams tracks using these protocols.
  */
@@ -7,8 +6,6 @@ declare enum STREAMING_PROTOCOLS {
   HLS = "hls",
   PROGRESSIVE = "progressive"
 }
-//#endregion
-//#region src/formats.d.ts
 /**
  * All audio formats supported by SoundCloud.
  *
@@ -337,8 +334,6 @@ declare enum FORMATS {
   /** Audio Any - accept any audio format */
   AUDIO_ANY = "audio/*"
 }
-//#endregion
-//#region src/info.d.ts
 /**
  * A Soundcloud user
  */
@@ -414,22 +409,18 @@ interface Transcoding {
     mime_type: FORMATS;
   };
 }
-//#endregion
-//#region src/util.d.ts
 interface PaginatedQuery<T> {
   collection: T[];
   total_results?: number;
   next_href: string;
   query_urn: string;
 }
-//#endregion
-//#region src/likes.d.ts
-interface Like {
+export interface Like {
   created_at: string;
   kind: string;
   track: TrackInfo;
 }
-interface GetLikesOptions {
+export interface GetLikesOptions {
   profileUrl?: string;
   id?: number;
   limit?: number;
@@ -437,7 +428,6 @@ interface GetLikesOptions {
   nextHref?: string;
 }
 /** @internal */
-declare const getLikes: (options: GetLikesOptions, clientID: string, axiosInstance: AxiosInstance) => Promise<PaginatedQuery<Like>>;
-//#endregion
-export { GetLikesOptions, Like, getLikes };
+export declare const getLikes: (options: GetLikesOptions, clientID: string, axiosInstance: AxiosInstance) => Promise<PaginatedQuery<Like>>;
+export {};
 //# sourceMappingURL=likes.d.cts.map

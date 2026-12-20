@@ -1,6 +1,6 @@
+/** @internal @packageDocumentation */
 import m3u8stream from "m3u8stream";
 import { AxiosInstance } from "axios";
-//#region src/protocols.d.ts
 /**
  * Soundcloud streams tracks using these protocols.
  */
@@ -8,8 +8,6 @@ declare enum STREAMING_PROTOCOLS {
   HLS = "hls",
   PROGRESSIVE = "progressive"
 }
-//#endregion
-//#region src/formats.d.ts
 /**
  * All audio formats supported by SoundCloud.
  *
@@ -338,8 +336,6 @@ declare enum FORMATS {
   /** Audio Any - accept any audio format */
   AUDIO_ANY = "audio/*"
 }
-//#endregion
-//#region src/info.d.ts
 /**
  * Represents an audio link to a Soundcloud Track
  */
@@ -352,8 +348,6 @@ interface Transcoding {
     mime_type: FORMATS;
   };
 }
-//#endregion
-//#region src/download-media.d.ts
 declare const fromMedia: (media: Transcoding, clientID: string, axiosInstance: AxiosInstance) => Promise<any | m3u8stream.Stream>;
 export = fromMedia;
 //# sourceMappingURL=download-media.d.cts.map

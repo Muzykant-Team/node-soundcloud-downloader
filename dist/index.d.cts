@@ -1,5 +1,4 @@
 import { AxiosInstance } from "axios";
-//#region src/protocols.d.ts
 /**
  * Soundcloud streams tracks using these protocols.
  */
@@ -7,8 +6,6 @@ declare enum STREAMING_PROTOCOLS {
   HLS = "hls",
   PROGRESSIVE = "progressive"
 }
-//#endregion
-//#region src/formats.d.ts
 /**
  * All audio formats supported by SoundCloud.
  *
@@ -337,8 +334,6 @@ declare enum FORMATS {
   /** Audio Any - accept any audio format */
   AUDIO_ANY = "audio/*"
 }
-//#endregion
-//#region src/info.d.ts
 /**
  * A Soundcloud user
  */
@@ -414,22 +409,16 @@ interface Transcoding {
     mime_type: FORMATS;
   };
 }
-//#endregion
-//#region src/filter-media.d.ts
 interface FilterPredicateObject {
   protocol?: STREAMING_PROTOCOLS;
   format?: FORMATS;
 }
-//#endregion
-//#region src/util.d.ts
 interface PaginatedQuery<T> {
   collection: T[];
   total_results?: number;
   next_href: string;
   query_urn: string;
 }
-//#endregion
-//#region src/search.d.ts
 interface SearchOptions {
   limit?: number;
   offset?: number;
@@ -439,8 +428,6 @@ interface SearchOptions {
   q?: string;
 }
 type SoundcloudResource = 'tracks' | 'users' | 'albums' | 'playlists';
-//#endregion
-//#region src/likes.d.ts
 interface Like {
   created_at: string;
   kind: string;
@@ -453,10 +440,8 @@ interface GetLikesOptions {
   offset?: number;
   nextHref?: string;
 }
-//#endregion
-//#region src/index.d.ts
 /** Error types for better error handling */
-declare enum SCDLErrorType {
+export declare enum SCDLErrorType {
   NETWORK_ERROR = "NETWORK_ERROR",
   INVALID_URL = "INVALID_URL",
   CLIENT_ID_ERROR = "CLIENT_ID_ERROR",
@@ -470,14 +455,14 @@ declare enum SCDLErrorType {
   RATE_LIMITED = "RATE_LIMITED"
 }
 /** Custom error class with typed error information */
-declare class SCDLError extends Error {
+export declare class SCDLError extends Error {
   readonly type: SCDLErrorType;
   readonly originalError: Error | undefined;
   readonly url: string | undefined;
   readonly retryAfter: number | undefined;
   constructor(message: string, type: SCDLErrorType, originalError?: Error, url?: string, retryAfter?: number);
 }
-interface SCDLOptions {
+export interface SCDLOptions {
   clientID?: string;
   saveClientID?: boolean;
   filePath?: string;
@@ -489,7 +474,7 @@ interface SCDLOptions {
   timeout?: number;
   validateUrls?: boolean;
 }
-declare class SCDL {
+export declare class SCDL {
   STREAMING_PROTOCOLS: {
     [key: string]: STREAMING_PROTOCOLS;
   };
@@ -682,6 +667,5 @@ declare class SCDL {
 }
 declare const scdl: SCDL;
 declare const create: (options: SCDLOptions) => SCDL;
-//#endregion
-export { SCDL, SCDLError, SCDLErrorType, SCDLOptions, create, scdl as default };
+export { create, scdl as default };
 //# sourceMappingURL=index.d.cts.map

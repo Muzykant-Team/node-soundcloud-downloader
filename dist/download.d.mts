@@ -1,6 +1,6 @@
-import m3u8stream from "m3u8stream";
+/** @internal @packageDocumentation */
 import { AxiosInstance } from "axios";
-//#region src/protocols.d.ts
+import m3u8stream from "m3u8stream";
 /**
  * Soundcloud streams tracks using these protocols.
  */
@@ -8,8 +8,6 @@ declare enum STREAMING_PROTOCOLS {
   HLS = "hls",
   PROGRESSIVE = "progressive"
 }
-//#endregion
-//#region src/formats.d.ts
 /**
  * All audio formats supported by SoundCloud.
  *
@@ -338,8 +336,6 @@ declare enum FORMATS {
   /** Audio Any - accept any audio format */
   AUDIO_ANY = "audio/*"
 }
-//#endregion
-//#region src/info.d.ts
 /**
  * Represents an audio link to a Soundcloud Track
  */
@@ -352,20 +348,18 @@ interface Transcoding {
     mime_type: FORMATS;
   };
 }
-//#endregion
-//#region src/download.d.ts
-declare const getMediaURL: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<string>;
-declare const getProgressiveStream: (mediaUrl: string, axiosInstance: AxiosInstance) => Promise<any>;
-declare const getHLSStream: (mediaUrl: string) => m3u8stream.Stream;
+export declare const getMediaURL: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<string>;
+export declare const getProgressiveStream: (mediaUrl: string, axiosInstance: AxiosInstance) => Promise<any>;
+export declare const getHLSStream: (mediaUrl: string) => m3u8stream.Stream;
 /** @internal */
 type fromURLFunctionBase = (url: string, clientID: string, getMediaURLFunction: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<string>, getProgressiveStreamFunction: (mediaUrl: string, axiosInstance: AxiosInstance) => Promise<any>, getHLSStreamFunction: (mediaUrl: string) => m3u8stream.Stream, axiosInstance: AxiosInstance) => Promise<any | m3u8stream.Stream>;
-declare const fromURLBase: fromURLFunctionBase;
-declare const fromURL: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<any | m3u8stream.Stream>;
-declare const fromMediaObjBase: (media: Transcoding, clientID: string, getMediaURLFunction: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<string>, getProgressiveStreamFunction: (mediaUrl: string, axiosInstance: AxiosInstance) => Promise<any>, getHLSStreamFunction: (mediaUrl: string) => m3u8stream.Stream, fromURLFunction: typeof fromURL, axiosInstance: AxiosInstance) => Promise<any | m3u8stream.Stream>;
-declare const fromMediaObj: (media: Transcoding, clientID: string, axiosInstance: AxiosInstance) => Promise<any>;
-declare const fromDownloadLink: (id: number, clientID: string, axiosInstance: AxiosInstance) => Promise<any>;
 /** @internal */
-declare const download: (url: string, clientID: string, axiosInstance: AxiosInstance, useDownloadLink?: boolean) => Promise<any>;
-//#endregion
-export { download, fromDownloadLink, fromMediaObj, fromMediaObjBase, fromURL, fromURLBase, getHLSStream, getMediaURL, getProgressiveStream };
+export declare const fromURLBase: fromURLFunctionBase;
+export declare const fromURL: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<any | m3u8stream.Stream>;
+export declare const fromMediaObjBase: (media: Transcoding, clientID: string, getMediaURLFunction: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<string>, getProgressiveStreamFunction: (mediaUrl: string, axiosInstance: AxiosInstance) => Promise<any>, getHLSStreamFunction: (mediaUrl: string) => m3u8stream.Stream, fromURLFunction: typeof fromURL, axiosInstance: AxiosInstance) => Promise<any | m3u8stream.Stream>;
+export declare const fromMediaObj: (media: Transcoding, clientID: string, axiosInstance: AxiosInstance) => Promise<any>;
+export declare const fromDownloadLink: (id: number, clientID: string, axiosInstance: AxiosInstance) => Promise<any>;
+/** @internal */
+export declare const download: (url: string, clientID: string, axiosInstance: AxiosInstance, useDownloadLink?: boolean) => Promise<any>;
+export {};
 //# sourceMappingURL=download.d.mts.map

@@ -1,4 +1,3 @@
-//#region src/formats.d.ts
 /**
  * Complete Audio Format Support for SoundCloud
  *
@@ -12,7 +11,7 @@
  * @module formats
  */
 /** SoundCloud quality tiers (highest to lowest) */
-declare enum QUALITY_TIER {
+export declare enum QUALITY_TIER {
   /** Lossless - FLAC, WAV, AIFF, ALAC */
   LOSSLESS = "lossless",
   /** Go+ Premium - 256kbps AAC */
@@ -31,7 +30,7 @@ declare enum QUALITY_TIER {
  *
  * **Order: Best quality → Worst quality**
  */
-declare enum FORMATS {
+export declare enum FORMATS {
   /** DSD 512 - Direct Stream Digital (highest) */
   DSD_512 = "audio/dsd",
   /** DSD 256 */
@@ -355,25 +354,24 @@ declare enum FORMATS {
   AUDIO_ANY = "audio/*"
 }
 /** Ordered list of formats from BEST to WORST for automatic selection */
-declare const FORMAT_PRIORITY: FORMATS[];
+export declare const FORMAT_PRIORITY: FORMATS[];
 /** @internal */
-declare const _FORMATS: Record<keyof typeof FORMATS, FORMATS>;
+export declare const _FORMATS: Record<keyof typeof FORMATS, FORMATS>;
 /** Check if format is lossless */
-declare const isLosslessFormat: (format: FORMATS) => boolean;
+export declare const isLosslessFormat: (format: FORMATS) => boolean;
 /** Check if format is AAC-based (recommended 2026+) */
-declare const isAACFormat: (format: FORMATS) => boolean;
+export declare const isAACFormat: (format: FORMATS) => boolean;
 /** Check if format requires Go+ Premium */
-declare const isPremiumFormat: (format: FORMATS) => boolean;
+export declare const isPremiumFormat: (format: FORMATS) => boolean;
 /** Check if format is deprecated for HLS (Dec 2025) */
-declare const isDeprecatedFormat: (format: FORMATS) => boolean;
+export declare const isDeprecatedFormat: (format: FORMATS) => boolean;
 /** Get recommended format for quality tier */
-declare const getFormatForTier: (tier: QUALITY_TIER) => FORMATS;
+export declare const getFormatForTier: (tier: QUALITY_TIER) => FORMATS;
 /** Get bitrate in kbps (0 if unknown/lossless) */
-declare const getFormatBitrate: (format: FORMATS) => number;
+export declare const getFormatBitrate: (format: FORMATS) => number;
 /** Get best available format from a list of available formats */
-declare const getBestFormat: (available: FORMATS[]) => FORMATS | undefined;
+export declare const getBestFormat: (available: FORMATS[]) => FORMATS | undefined;
 /** Compare two formats (for sorting, negative = first is better) */
-declare const compareFormats: (a: FORMATS, b: FORMATS) => number;
-//#endregion
-export { FORMATS, FORMATS as default, FORMAT_PRIORITY, QUALITY_TIER, _FORMATS, compareFormats, getBestFormat, getFormatBitrate, getFormatForTier, isAACFormat, isDeprecatedFormat, isLosslessFormat, isPremiumFormat };
+export declare const compareFormats: (a: FORMATS, b: FORMATS) => number;
+export { FORMATS as default };
 //# sourceMappingURL=formats.d.mts.map

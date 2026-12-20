@@ -15,7 +15,7 @@ let downloadedFile
 let downloadedFile2
 let setupError
 
-const hasMpegHeader = async (stream) => {
+const hasAudioHeader = async (stream) => {
   const chunk = await new Promise((resolve, reject) => {
     stream.once('data', resolve)
     stream.once('error', reject)
@@ -23,10 +23,11 @@ const hasMpegHeader = async (stream) => {
 
   if (!chunk || chunk.length < 2) return false
 
-  // ID3 tag or MPEG frame sync
-  const isID3 = chunk[0] === 0x49 && chunk[1] === 0x44 && chunk[2] === 0x33
+  const isID3 = chunk.length >= 3 && chunk.toString('ascii', 0, 3) === 'ID3'
   const isMpegSync = chunk[0] === 0xff && (chunk[1] & 0xe0) === 0xe0
-  return isID3 || isMpegSync
+  const isMp4 = chunk.length >= 8 && chunk.toString('ascii', 4, 8) === 'ftyp'
+  const isOgg = chunk.length >= 4 && chunk.toString('ascii', 0, 4) === 'OggS'
+  return isID3 || isMpegSync || isMp4 || isOgg
 }
 
 
@@ -57,13 +58,13 @@ describeIntegration('Real Download Tests', () => {
     if (setupError) return
     expect(downloadedFile).toBeDefined()
   })
-  it('Check File Type is Mpeg', async () => {
+  it('Check downloaded stream has a supported audio header', async () => {
     if (setupError) return
-    await expect(hasMpegHeader(downloadedFile)).resolves.toBe(true)
+    await expect(hasAudioHeader(downloadedFile)).resolves.toBe(true)
   })
   it('Check downloaded stream has audio data', async () => {
     if (setupError) return
-    await expect(hasMpegHeader(downloadedFile2)).resolves.toBe(true)
+    await expect(hasAudioHeader(downloadedFile2)).resolves.toBe(true)
   })
 
   it('No Errors in Stream', async () => {

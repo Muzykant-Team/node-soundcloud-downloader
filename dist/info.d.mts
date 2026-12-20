@@ -1,5 +1,4 @@
 import { AxiosInstance } from "axios";
-//#region src/protocols.d.ts
 /**
  * Soundcloud streams tracks using these protocols.
  */
@@ -7,8 +6,6 @@ declare enum STREAMING_PROTOCOLS {
   HLS = "hls",
   PROGRESSIVE = "progressive"
 }
-//#endregion
-//#region src/formats.d.ts
 /**
  * All audio formats supported by SoundCloud.
  *
@@ -337,12 +334,10 @@ declare enum FORMATS {
   /** Audio Any - accept any audio format */
   AUDIO_ANY = "audio/*"
 }
-//#endregion
-//#region src/info.d.ts
 /**
  * A Soundcloud user
  */
-interface User {
+export interface User {
   kind: string;
   avatar_url: string;
   city: string;
@@ -364,7 +359,7 @@ interface User {
 /**
  * Details about the track
  */
-interface TrackInfo {
+export interface TrackInfo {
   kind: string;
   monetization_model: string;
   id: number;
@@ -405,7 +400,7 @@ interface TrackInfo {
 /**
  * Details about a Set
  */
-interface SetInfo {
+export interface SetInfo {
   duration: number;
   permalink_url: string;
   reposts_count: number;
@@ -442,7 +437,7 @@ interface SetInfo {
 /**
  * Represents an audio link to a Soundcloud Track
  */
-interface Transcoding {
+export interface Transcoding {
   url: string;
   preset: string;
   snipped: boolean;
@@ -452,13 +447,12 @@ interface Transcoding {
   };
 }
 /** @internal */
-declare const getInfoBase: <T extends TrackInfo | SetInfo>(url: string, clientID: string, axiosRef: AxiosInstance) => Promise<T>;
+export declare const getInfoBase: <T extends TrackInfo | SetInfo>(url: string, clientID: string, axiosRef: AxiosInstance) => Promise<T>;
 /** @internal */
 declare const getInfo: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<TrackInfo>;
 /** @internal */
-declare const getSetInfo: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<SetInfo>;
+export declare const getSetInfo: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<SetInfo>;
 /** @internal */
-declare const getTrackInfoByID: (clientID: string, axiosInstance: AxiosInstance, ids: number[], playlistID?: number, playlistSecretToken?: string) => Promise<TrackInfo[]>;
-//#endregion
-export { SetInfo, TrackInfo, Transcoding, User, getInfo as default, getInfoBase, getSetInfo, getTrackInfoByID };
+export declare const getTrackInfoByID: (clientID: string, axiosInstance: AxiosInstance, ids: number[], playlistID?: number, playlistSecretToken?: string) => Promise<TrackInfo[]>;
+export { getInfo as default };
 //# sourceMappingURL=info.d.mts.map

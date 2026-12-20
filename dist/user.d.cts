@@ -1,5 +1,4 @@
 import { AxiosInstance } from "axios";
-//#region src/info.d.ts
 /**
  * A Soundcloud user
  */
@@ -22,10 +21,7 @@ interface User {
   uri: string;
   username: string;
 }
-//#endregion
-//#region src/user.d.ts
 /** @internal */
-declare const getUser: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<User>;
-//#endregion
-export { getUser };
+export declare const getUser: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<User>;
+export {};
 //# sourceMappingURL=user.d.cts.map

@@ -42,6 +42,7 @@ type fromURLFunctionBase = (url: string, clientID: string,
   getHLSStreamFunction: (mediaUrl: string) => m3u8stream.Stream,
   axiosInstance: AxiosInstance) => Promise<any | m3u8stream.Stream>
 
+/** @internal */
 export const fromURLBase: fromURLFunctionBase = async (url: string, clientID: string,
   getMediaURLFunction: (url: string, clientID: string, axiosInstance: AxiosInstance) => Promise<string>,
   getProgressiveStreamFunction: (mediaUrl: string, axiosInstance: AxiosInstance) => Promise<any>,
